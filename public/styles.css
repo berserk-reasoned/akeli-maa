@@ -1,0 +1,1193 @@
+/*
+ * Akeli Maa — "The Telephone Table & The Inland Letter"
+ * Anti-AI Visual System: Unbleached khadi paper, mineral botanical inks (all WCAG AAA >= 7.76:1),
+ * Bakelite physical push-buttons, and a 5-reed Analog Brass Voice Meter.
+ * Zero purple gradients, zero glowing orbs, zero glassmorphism, zero chat bubbles.
+ */
+
+:root {
+  --paper-base: #F6F1E7;
+  --paper-card: #FCF9F2;
+  --paper-recessed: #EAE1D0;
+  --paper-peach: #FBF0E6;
+  --rule-clay: #C8B8A0;
+
+  --ink-primary: #1E1916;
+  --ink-secondary: #463B33;
+  --tulsi-green: #175434;
+  --tulsi-shadow: #0D3520;
+  --sindoor-red: #8F241D;
+  --sindoor-shadow: #5E140F;
+  --neel-indigo: #1B365D;
+  --neel-shadow: #10223C;
+  --kansa-ochre: #6B4200;
+  --brass-trim: #B3802B;
+
+  --font-indic-serif: "Tiro Devanagari Hindi", "Noto Sans Devanagari", "Noto Sans Kannada", "Noto Sans Bengali", Georgia, serif;
+  --font-indic-sans: "Noto Sans Devanagari", "Noto Sans Kannada", "Noto Sans Bengali", system-ui, sans-serif;
+  --font-latin-serif: "Newsreader", Georgia, serif;
+  --font-latin-sans: "Atkinson Hyperlegible", "Noto Sans Devanagari", "Noto Sans Kannada", "Noto Sans Bengali", system-ui, sans-serif;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  margin: 0;
+  background-color: var(--paper-base);
+  color: var(--ink-primary);
+  font-family: var(--font-latin-sans);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
+
+/* ==========================================================================
+   UNCLUTTERED SINGLE-ROW TOP BAR
+   ========================================================================== */
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 16px;
+  min-height: 56px;
+  padding: 8px 24px;
+  background: var(--paper-recessed);
+  border-bottom: 1.5px solid var(--rule-clay);
+}
+
+.topbar__left,
+.topbar__center,
+.topbar__right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.topbar__center {
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.brand-mark {
+  font-family: var(--font-latin-serif);
+  font-weight: 500;
+  font-size: 19px;
+  color: var(--ink-primary);
+  white-space: nowrap;
+}
+
+.voice-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 26px;
+  padding: 0 10px;
+  border-radius: 999px;
+  background: var(--paper-card);
+  border: 1px solid var(--rule-clay);
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--tulsi-green);
+  white-space: nowrap;
+}
+
+.voice-pill__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--tulsi-green);
+}
+
+.lang-switcher {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 8px;
+  background: rgba(30, 25, 22, 0.06);
+}
+
+.lang-pill {
+  height: 32px;
+  padding: 0 11px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--ink-secondary);
+  font-family: var(--font-latin-sans);
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.lang-pill.is-active {
+  background: var(--neel-indigo);
+  color: var(--paper-card);
+}
+
+.topbar-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 13px;
+  border-radius: 8px;
+  border: 1.5px solid var(--rule-clay);
+  background: var(--paper-card);
+  color: var(--ink-primary);
+  font-family: var(--font-latin-sans);
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.topbar-btn--ghost {
+  background: transparent;
+  color: var(--ink-secondary);
+}
+
+.topbar-btn:hover {
+  background: var(--paper-card);
+  border-color: var(--neel-indigo);
+  color: var(--neel-indigo);
+}
+
+/* Demo Scenarios Dropdown */
+.demo-dropdown {
+  position: relative;
+}
+
+.demo-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  min-width: 280px;
+  padding: 6px;
+  border-radius: 10px;
+  background: var(--paper-card);
+  border: 1.5px solid var(--rule-clay);
+  box-shadow: 0 8px 20px rgba(30, 25, 22, 0.14);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  z-index: 60;
+}
+
+.demo-menu__item {
+  width: 100%;
+  text-align: left;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--ink-primary);
+  font-family: var(--font-latin-sans);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.45;
+  cursor: pointer;
+}
+
+.demo-menu__item:hover,
+.demo-menu__item:focus-visible {
+  background: var(--paper-recessed);
+  outline: none;
+}
+
+.demo-menu__item--sos {
+  color: var(--sindoor-red);
+}
+
+/* ==========================================================================
+   DUAL-STAGE LAYOUT
+   ========================================================================== */
+
+.stage {
+  display: grid;
+  grid-template-columns: minmax(340px, 430px) minmax(0, 1fr);
+  gap: 40px;
+  max-width: 1260px;
+  margin: 0 auto;
+  padding: 28px 24px 52px;
+  align-items: start;
+}
+
+.stage.stage--pure-maa {
+  grid-template-columns: minmax(340px, 450px);
+  justify-content: center;
+}
+
+.stage.stage--pure-maa .stage__family {
+  display: none;
+}
+
+/* ==========================================================================
+   LEFT PANE: MAA'S PHONE FRAME ("फ़ोन की मेज़")
+   ========================================================================== */
+
+.phone-bezel {
+  background: #2A231F;
+  padding: 14px;
+  border-radius: 28px;
+  box-shadow: 0 10px 0 rgba(30, 25, 22, 0.12);
+}
+
+.maa-screen {
+  background: var(--paper-base);
+  border-radius: 18px;
+  padding: 18px;
+  min-height: 640px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+  font-family: var(--font-indic-sans);
+}
+
+.maa-screen[data-fsm="EMERGENCY_CONFIRM"],
+.maa-screen[data-fsm="EMERGENCY_ACTIVE"] {
+  background: var(--paper-peach);
+}
+
+.maa-masthead {
+  text-align: center;
+  padding-bottom: 10px;
+  border-bottom: 1.5px solid var(--rule-clay);
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--ink-secondary);
+}
+
+.craft-card {
+  background: var(--paper-card);
+  border: 1.5px solid var(--rule-clay);
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 2px 0 rgba(30, 25, 22, 0.05);
+}
+
+.maa-call-card {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+  transition: border-color 180ms ease;
+}
+
+.maa-call-card[data-state="listening"] {
+  border: 3px solid var(--tulsi-green);
+}
+
+.maa-call-card[data-state="speaking"] {
+  border: 2.5px solid var(--brass-trim);
+}
+
+.maa-companion-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.brass-emblem {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: var(--paper-recessed);
+  border: 1.5px solid var(--brass-trim);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.maa-companion-name {
+  margin: 0;
+  font-family: var(--font-indic-serif);
+  font-size: 30px;
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--ink-primary);
+}
+
+.maa-state-label {
+  margin: 2px 0 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 16.5px;
+  font-weight: 600;
+  color: var(--ink-secondary);
+}
+
+.listen-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--rule-clay);
+  flex-shrink: 0;
+}
+
+.maa-call-card[data-state="listening"] .listen-dot {
+  background: var(--tulsi-green);
+  animation: calmPulse 2.4s ease-in-out infinite;
+}
+
+.maa-call-card[data-state="speaking"] .listen-dot {
+  background: var(--brass-trim);
+}
+
+@keyframes calmPulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.45; }
+}
+
+.maa-phrase {
+  margin: 0;
+  font-family: var(--font-indic-sans);
+  font-size: 22px;
+  line-height: 1.62;
+  font-weight: 600;
+  color: var(--ink-primary);
+}
+
+/* 5-Reed Analog Brass Voice Meter */
+.voice-reed-slot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  height: 46px;
+  padding: 0 20px;
+  background: var(--paper-recessed);
+  border: 1px solid var(--rule-clay);
+  border-radius: 999px;
+}
+
+.voice-reed {
+  width: 5px;
+  height: 26px;
+  border-radius: 3px;
+  background: var(--brass-trim);
+  transform: scaleY(0.28);
+  transform-origin: center;
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), background-color 180ms ease;
+}
+
+.maa-call-card[data-state="listening"] .voice-reed {
+  background: var(--tulsi-green);
+}
+
+.maa-call-card[data-state="speaking"] .voice-reed {
+  background: var(--sindoor-red);
+}
+
+/* 2-Step Help Confirmation Card */
+.maa-sos-card {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 18px;
+  border: 2.5px solid var(--sindoor-red);
+}
+
+.maa-sos-title {
+  margin: 0;
+  font-family: var(--font-indic-serif);
+  font-size: 28px;
+  font-weight: 500;
+  color: var(--sindoor-red);
+}
+
+.maa-sos-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Right-Sized, Right-Placed Bakelite Dock */
+.maa-dock {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.tactile-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 78px;
+  width: 100%;
+  padding: 14px 20px;
+  border-radius: 14px;
+  border: 2px solid transparent;
+  font-family: var(--font-indic-sans);
+  font-size: 23px;
+  font-weight: 700;
+  line-height: 1.45;
+  color: var(--paper-card);
+  cursor: pointer;
+  transition: transform 90ms ease, box-shadow 90ms ease;
+}
+
+.tactile-btn--call {
+  background: var(--tulsi-green);
+  box-shadow: 0 5px 0 var(--tulsi-shadow);
+}
+
+.tactile-btn--end {
+  background: var(--sindoor-red);
+  box-shadow: 0 5px 0 var(--sindoor-shadow);
+}
+
+.tactile-btn--secondary {
+  background: var(--paper-card);
+  color: var(--ink-primary);
+  border-color: var(--ink-secondary);
+  box-shadow: 0 4px 0 var(--rule-clay);
+}
+
+.tactile-btn:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 var(--ink-primary);
+}
+
+.tactile-btn:focus-visible,
+.maa-help-strip:focus-visible,
+.family-btn:focus-visible,
+.topbar-btn:focus-visible {
+  outline: 3px solid var(--brass-trim);
+  outline-offset: 3px;
+}
+
+.maa-secondary-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.tactile-btn--small {
+  min-height: 52px;
+  padding: 10px 12px;
+  font-size: 16.5px;
+  line-height: 1.45;
+  background: var(--paper-card);
+  color: var(--ink-primary);
+  border: 1.5px solid var(--rule-clay);
+  box-shadow: 0 3px 0 var(--rule-clay);
+}
+
+.tactile-btn--end-soft {
+  color: var(--sindoor-red);
+  border-color: var(--sindoor-red);
+  box-shadow: 0 3px 0 rgba(143, 36, 29, 0.25);
+}
+
+.maa-sos-zone {
+  padding-top: 10px;
+  border-top: 1px solid var(--rule-clay);
+}
+
+.maa-help-strip {
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 14px;
+  background: transparent;
+  border: 1.5px solid var(--sindoor-red);
+  border-radius: 12px;
+  color: var(--sindoor-red);
+  font-family: var(--font-indic-sans);
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.45;
+  cursor: pointer;
+}
+
+.maa-help-strip:hover {
+  background: rgba(143, 36, 29, 0.06);
+}
+
+/* Fallback Input (Outside Maa's Phone) */
+.fallback-strip {
+  margin-top: 14px;
+  padding: 12px 14px;
+  background: var(--paper-recessed);
+  border: 1px solid var(--rule-clay);
+  border-radius: 10px;
+}
+
+.fallback-strip__hint {
+  margin: 0 0 8px;
+  font-size: 13px;
+  color: var(--ink-secondary);
+}
+
+.fallback-form {
+  display: flex;
+  gap: 8px;
+}
+
+.fallback-input,
+.topic-input {
+  flex: 1;
+  min-width: 0;
+  height: 42px;
+  padding: 0 12px;
+  border: 1.5px solid var(--rule-clay);
+  border-radius: 8px;
+  background: var(--paper-card);
+  color: var(--ink-primary);
+  font-family: var(--font-latin-sans);
+  font-size: 14.5px;
+}
+
+.fallback-submit {
+  height: 42px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--neel-indigo);
+  color: var(--paper-card);
+  font-family: var(--font-latin-sans);
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+/* ==========================================================================
+   RIGHT PANE: SON'S FAMILY CARE PULSE POSTCARD
+   ========================================================================== */
+
+.family-postcard {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.postcard-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 16px;
+  border-bottom: 1.5px solid var(--rule-clay);
+}
+
+.postcard-kicker {
+  margin: 0 0 4px;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--kansa-ochre);
+}
+
+.postcard-date {
+  margin: 0;
+  font-family: var(--font-latin-serif);
+  font-size: 34px;
+  font-weight: 500;
+  line-height: 1.1;
+  color: var(--ink-primary);
+}
+
+.postcard-sub {
+  margin: 4px 0 0;
+  font-size: 15px;
+  color: var(--ink-secondary);
+}
+
+.postcard-header__right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.live-sync-pill {
+  display: inline-flex;
+  align-items: center;
+  height: 26px;
+  padding: 0 10px;
+  border-radius: 999px;
+  background: var(--paper-card);
+  border: 1px solid var(--rule-clay);
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--tulsi-green);
+  white-space: nowrap;
+}
+
+.status-stamp {
+  display: inline-block;
+  padding: 5px 12px;
+  border: 2px solid var(--tulsi-green);
+  border-radius: 4px;
+  color: var(--tulsi-green);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.status-stamp[data-status="attention"] {
+  border-color: var(--kansa-ochre);
+  color: var(--kansa-ochre);
+}
+
+.status-stamp[data-status="urgent"] {
+  border-color: var(--sindoor-red);
+  color: var(--sindoor-red);
+  background: #FDF2F1;
+}
+
+.urgent-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 16px 18px;
+  background: #FDF2F1;
+  border: 2px solid var(--sindoor-red);
+  border-radius: 10px;
+}
+
+.urgent-banner__title {
+  margin: 0 0 4px;
+  font-family: var(--font-latin-serif);
+  font-size: 21px;
+  color: var(--sindoor-red);
+}
+
+.urgent-banner__body {
+  margin: 0;
+  font-size: 14.5px;
+  color: var(--ink-primary);
+}
+
+.urgent-banner__actions {
+  display: flex;
+  gap: 10px;
+}
+
+.letter-card {
+  padding: 24px;
+}
+
+.letter-card--flash {
+  border-color: var(--brass-trim);
+}
+
+.letter-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.letter-card__heading {
+  margin: 0;
+  font-family: var(--font-latin-serif);
+  font-size: 24px;
+  font-weight: 500;
+  color: var(--ink-primary);
+}
+
+.letter-weather {
+  margin: 0 0 10px;
+  font-size: 16.5px;
+  font-weight: 700;
+  color: var(--tulsi-green);
+}
+
+.letter-body {
+  margin: 0 0 16px;
+  max-width: 60ch;
+  color: var(--ink-primary);
+}
+
+.letter-quote {
+  margin: 0;
+  padding: 10px 0 10px 16px;
+  border-left: 3px solid var(--brass-trim);
+}
+
+.letter-quote p {
+  margin: 0;
+  font-family: var(--font-indic-serif);
+  font-size: 19px;
+  line-height: 1.55;
+  color: var(--ink-primary);
+}
+
+.letter-quote footer {
+  margin-top: 6px;
+  font-size: 14px;
+  font-style: italic;
+  color: var(--ink-secondary);
+}
+
+.postcard-section {
+  padding-top: 18px;
+  border-top: 1px solid var(--rule-clay);
+}
+
+.section-heading {
+  margin: 0 0 12px;
+  font-family: var(--font-latin-serif);
+  font-size: 22px;
+  font-weight: 500;
+  color: var(--ink-primary);
+}
+
+.care-notes-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.care-note-item {
+  padding: 15px 18px;
+  background: var(--paper-card);
+  border: 1px solid var(--rule-clay);
+  border-left: 4px solid var(--tulsi-green);
+  border-radius: 8px;
+}
+
+.care-note-item[data-severity="warm"] {
+  border-left-color: var(--kansa-ochre);
+}
+
+.care-note-item[data-severity="urgent"] {
+  border-left-color: var(--sindoor-red);
+  background: #FDF2F1;
+}
+
+.care-note-meta {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--ink-secondary);
+  margin-bottom: 4px;
+}
+
+.care-note-title {
+  margin: 0 0 6px;
+  font-size: 16.5px;
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+.care-note-detail {
+  margin: 0 0 8px;
+  font-size: 14.5px;
+  color: var(--ink-secondary);
+}
+
+.care-note-bahana {
+  margin: 0;
+  padding-top: 8px;
+  border-top: 1px solid var(--paper-recessed);
+  font-size: 14.5px;
+  color: var(--neel-indigo);
+}
+
+.small-things-list {
+  list-style: none;
+  margin: 0 0 16px;
+  padding: 0;
+}
+
+.small-things-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--rule-clay);
+  font-size: 15px;
+}
+
+.st-tag {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--ink-secondary);
+  white-space: nowrap;
+}
+
+.st-tag--attention { color: var(--kansa-ochre); }
+.st-tag--done { color: var(--tulsi-green); }
+
+.topic-form {
+  display: flex;
+  align-items: stretch;
+  gap: 10px;
+}
+
+.family-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 42px;
+  padding: 0 16px;
+  border-radius: 8px;
+  font-family: var(--font-latin-sans);
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  flex-shrink: 0;
+  cursor: pointer;
+  border: 1.5px solid transparent;
+}
+
+.family-btn--indigo {
+  height: 44px;
+  background: var(--neel-indigo);
+  color: var(--paper-card);
+  box-shadow: 0 3px 0 var(--neel-shadow);
+}
+
+.family-btn--urgent {
+  background: var(--sindoor-red);
+  color: var(--paper-card);
+  box-shadow: 0 3px 0 var(--sindoor-shadow);
+}
+
+.family-btn--outline {
+  background: var(--paper-card);
+  color: var(--neel-indigo);
+  border-color: var(--neel-indigo);
+}
+
+.family-btn--ghost {
+  background: var(--paper-card);
+  color: var(--ink-primary);
+  border-color: var(--rule-clay);
+}
+
+.topics-preview {
+  margin-top: 12px;
+  font-size: 14px;
+  color: var(--ink-secondary);
+}
+
+.rhythm-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 16px;
+  border-top: 1.5px solid var(--rule-clay);
+}
+
+.rhythm-label {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink-secondary);
+}
+
+.rhythm-dots {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.rhythm-day {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink-secondary);
+}
+
+.rhythm-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2px solid var(--rule-clay);
+  background: transparent;
+}
+
+.rhythm-dot--done {
+  border-color: var(--tulsi-green);
+  background: var(--tulsi-green);
+}
+
+@media (max-width: 960px) {
+  .topbar {
+    grid-template-columns: 1fr;
+    justify-items: center;
+  }
+  .stage {
+    grid-template-columns: 1fr;
+    padding: 20px 14px 40px;
+  }
+  .phone-bezel {
+    max-width: 430px;
+    margin: 0 auto;
+    width: 100%;
+  }
+}
+
+@media (max-width: 440px) {
+  .topic-form {
+    flex-direction: column;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .voice-reed,
+  .tactile-btn,
+  .listen-dot {
+    transition: none;
+    animation: none;
+  }
+}
+
+
+/* 3-Way View Switcher (Split | Mother's View | Son's Dashboard) */
+.view-switcher {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 8px;
+  background: rgba(30, 25, 22, 0.06);
+}
+
+.view-pill {
+  height: 30px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--ink-secondary);
+  font-family: var(--font-latin-sans);
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.view-pill.is-active {
+  background: var(--tulsi-green);
+  color: var(--paper-card);
+}
+
+.stage.stage--mother {
+  grid-template-columns: minmax(340px, 460px);
+  justify-content: center;
+}
+.stage.stage--mother .stage__family {
+  display: none;
+}
+
+.stage.stage--son {
+  grid-template-columns: minmax(340px, 860px);
+  justify-content: center;
+}
+.stage.stage--son .stage__maa {
+  display: none;
+}
+
+/* Encapsulated Son's Dashboard — Same Tactile Design Language as Maa */
+.son-bezel {
+  background: #2A231F;
+  padding: 14px;
+  border-radius: 28px;
+  box-shadow: 0 10px 0 rgba(30, 25, 22, 0.12);
+}
+
+.son-screen {
+  background: var(--paper-base);
+  border-radius: 18px;
+  padding: 24px 24px 26px;
+  max-height: calc(100vh - 116px);
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--rule-clay) transparent;
+}
+
+.stage.stage--son .son-screen {
+  max-height: none;
+  overflow-y: visible;
+}
+
+/* Minimal 7-Day Medicine Logger */
+.med-logger-card {
+  padding: 16px 20px;
+}
+
+.med-logger-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.med-logger-title {
+  margin: 0;
+  font-family: var(--font-latin-serif);
+  font-size: 20px;
+  font-weight: 500;
+  color: var(--ink-primary);
+}
+
+.med-legend {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--ink-secondary);
+}
+
+.med-legend__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.med-week-row {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 8px;
+  text-align: center;
+}
+
+.med-day-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 4px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+}
+
+.med-day-cell--today {
+  background: var(--paper-recessed);
+  border-color: var(--brass-trim);
+}
+
+.med-day-label {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--ink-secondary);
+}
+
+.med-dot {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2px solid var(--rule-clay);
+  background: transparent;
+}
+
+.med-dot--taken {
+  border-color: var(--tulsi-green);
+  background: var(--tulsi-green);
+}
+
+.med-dot--missed {
+  border-color: var(--sindoor-red);
+  background: var(--sindoor-red);
+}
+
+.med-dot--pending {
+  border-color: var(--kansa-ochre);
+  background: transparent;
+}
+
+/* Unified Daily Care Trackers (Medicine Weekly · Water Hourly · Food Meal Times) */
+.care-trackers-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.tracker-block {
+  padding-top: 10px;
+  border-top: 1px solid var(--rule-clay);
+}
+
+.tracker-block:first-of-type {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.tracker-block__label {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-secondary);
+  margin-bottom: 8px;
+}
+
+.tracker-time-label {
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.tracker-food-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  text-align: center;
+}
+
+.tracker-food-cell {
+  gap: 4px;
+}
+
+.tracker-sub-time {
+  font-size: 11px;
+  color: var(--ink-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+.med-dot--upcoming {
+  border-color: var(--rule-clay);
+  border-style: dashed;
+  background: transparent;
+  opacity: 0.6;
+}

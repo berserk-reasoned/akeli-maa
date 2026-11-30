@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Akeli Maa — अकेली माँ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Noto+Sans+Bengali:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+Kannada:wght@400;600;700&family=Tiro+Devanagari+Hindi:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+
+  <!-- UNCLUTTERED SINGLE-ROW TOP BAR (Strictly outside Maa's phone viewport) -->
+  <header class="topbar" id="topBar" role="banner">
+    <div class="topbar__left">
+      <span class="brand-mark">Akeli Maa</span>
+      <span class="voice-pill" id="voicePill" aria-live="polite">
+        <span class="voice-pill__dot" aria-hidden="true"></span>
+        <span id="ttsModeLabel">Neural Voice</span>
+      </span>
+    </div>
+
+    <div class="topbar__center">
+      <nav class="lang-switcher" aria-label="Language selector">
+        <button type="button" class="lang-pill is-active" data-lang="hi" aria-pressed="true">हिन्दी</button>
+        <button type="button" class="lang-pill" data-lang="mr" aria-pressed="false">मराठी</button>
+        <button type="button" class="lang-pill" data-lang="kn" aria-pressed="false">ಕನ್ನಡ</button>
+        <button type="button" class="lang-pill" data-lang="bn" aria-pressed="false">বাংলা</button>
+        <button type="button" class="lang-pill" data-lang="en" aria-pressed="false">English</button>
+      </nav>
+
+      <!-- ALL DEMOS CONSOLIDATED UNDER ONE DROPDOWN -->
+      <div class="demo-dropdown" id="demoDropdown">
+        <button
+          type="button"
+          class="topbar-btn topbar-btn--dropdown"
+          id="demoDropdownBtn"
+          aria-haspopup="menu"
+          aria-expanded="false"
+          aria-controls="demoDropdownMenu"
+        >
+          <span id="demoDropdownLabel">डेमो परिदृश्य</span>
+          <span aria-hidden="true">▾</span>
+        </button>
+        <div class="demo-menu" id="demoDropdownMenu" role="menu" hidden>
+          <button type="button" class="demo-menu__item" role="menuitem" data-scenario="masked_pain">
+            1. छुपाया हुआ दर्द और भूली गोली (Masked Pain)
+          </button>
+          <button type="button" class="demo-menu__item" role="menuitem" data-scenario="evening_loneliness">
+            2. सूनी शाम और अकेलापन (Evening Loneliness)
+          </button>
+          <button type="button" class="demo-menu__item demo-menu__item--sos" role="menuitem" data-scenario="gentle_sos">
+            3. चक्कर आना — मदद की पुष्टि (Gentle SOS)
+          </button>
+          <button type="button" class="demo-menu__item demo-menu__item--sos" role="menuitem" data-scenario="no_response">
+            4. No Response (2× Silence Safety Alert)
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="topbar__right">
+      <nav class="view-switcher" aria-label="View mode">
+        <button type="button" class="view-pill is-active" data-view="split" aria-pressed="true">Split</button>
+        <button type="button" class="view-pill" data-view="mother" aria-pressed="false">Mother's View</button>
+        <button type="button" class="view-pill" data-view="son" aria-pressed="false">Son's Dashboard</button>
+      </nav>
+      <button type="button" class="topbar-btn topbar-btn--ghost" id="resetDemoBtn">
+        <span aria-hidden="true">↺</span>
+        <span>Reset</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- DUAL-STAGE WORKSPACE: Maa's Pure Phone (Left) + Akeli Maa (Right) -->
+  <main class="stage" id="mainStage">
+
+    <!-- LEFT PANE: MAA'S PURE KHADI-PAPER PHONE FRAME -->
+    <section class="stage__maa" aria-label="Maa's telephone companion screen">
+      <div class="phone-bezel" id="maaPhoneFrame">
+        <div class="maa-screen" id="maaScreen" data-fsm="IDLE">
+
+          <div class="maa-masthead">
+            <span id="maaDateHeader">रविवार · सुबह की बात</span>
+          </div>
+
+          <!-- MAIN CALLING CARD -->
+          <div class="craft-card maa-call-card" id="maaCallCard" data-state="idle">
+            <div class="maa-companion-row">
+              <div class="brass-emblem" aria-hidden="true">
+                <svg viewBox="0 0 36 36" width="28" height="28" fill="none">
+                  <circle cx="18" cy="18" r="16" stroke="#B3802B" stroke-width="1.5"/>
+                  <path d="M12.5 12.2c.8-.9 2.1-.9 2.9 0l1.4 1.5c.6.7.7 1.7.1 2.4l-.8 1c1 1.7 2.4 3.1 4.1 4.1l1-.8c.7-.6 1.7-.5 2.4.1l1.5 1.4c.9.8.9 2.1 0 2.9l-.7.7c-1.3 1.3-3.3 1.7-5 .9-4.5-2.1-8.1-5.7-10.2-10.2-.8-1.7-.4-3.7.9-5l.7-.7z" fill="#175434"/>
+                </svg>
+              </div>
+              <div>
+                <h1 class="maa-companion-name" id="maaCompanionName">मीरा</h1>
+                <p class="maa-state-label">
+                  <span class="listen-dot" id="listenDot" aria-hidden="true"></span>
+                  <span id="maaStateText">बात करने के लिए तैयार</span>
+                </p>
+              </div>
+            </div>
+
+            <p class="maa-phrase" id="maaPhrase" aria-live="polite">
+              नमस्ते माँ, सुबह की चाय हो गई? आज तबीयत कैसी लग रही है?
+            </p>
+
+            <!-- 5-Reed Analog Brass Voice Meter (Zero Glowing Orbs) -->
+            <div class="voice-reed-slot" id="voiceReedSlot" aria-hidden="true">
+              <span class="voice-reed"></span>
+              <span class="voice-reed"></span>
+              <span class="voice-reed"></span>
+              <span class="voice-reed"></span>
+              <span class="voice-reed"></span>
+            </div>
+          </div>
+
+          <!-- 2-STEP GENTLE HELP CONFIRMATION (Hidden until triggered) -->
+          <div class="craft-card maa-sos-card" id="maaSosCard" hidden>
+            <h2 class="maa-sos-title" id="maaSosTitle">रोहन को ख़बर भेजें?</h2>
+            <p class="maa-phrase maa-sos-copy" id="maaSosCopy">
+              माँ, क्या मैं अभी रोहन को ख़बर भेज दूँ? घबराइए मत, मैं यहीं हूँ।
+            </p>
+            <div class="maa-sos-actions">
+              <button type="button" class="tactile-btn tactile-btn--end" id="confirmSosBtn">
+                हाँ, रोहन को बुलाओ
+              </button>
+              <button type="button" class="tactile-btn tactile-btn--secondary" id="cancelSosBtn">
+                नहीं, मैं ठीक हूँ
+              </button>
+            </div>
+          </div>
+
+          <!-- ERGONOMIC BAKELITE DOCK -->
+          <div class="maa-dock" id="maaDock">
+            <button type="button" class="tactile-btn tactile-btn--call" id="primaryCallBtn">
+              <span id="primaryCallLabel">बात करें</span>
+            </button>
+
+            <div class="maa-secondary-row" id="maaSecondaryRow" hidden>
+              <button type="button" class="tactile-btn tactile-btn--small" id="replayVoiceBtn">
+                फिर से सुनें
+              </button>
+              <button type="button" class="tactile-btn tactile-btn--small tactile-btn--end-soft" id="endCallBtn">
+                फ़ोन रखें
+              </button>
+            </div>
+
+            <div class="maa-sos-zone">
+              <button type="button" class="maa-help-strip" id="helpStripBtn">
+                रोहन को बुलाएँ (मदद)
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- GRACEFUL NO-MIC FALLBACK (Strictly outside Maa's phone frame) -->
+      <div class="fallback-strip" id="fallbackStrip">
+        <p class="fallback-strip__hint" id="micStatusHint">
+          Tap the green button to speak live, or type below if your device has no mic:
+        </p>
+        <form class="fallback-form" id="fallbackForm">
+          <label class="sr-only" for="fallbackInput">Speak as Maa</label>
+          <input
+            type="text"
+            id="fallbackInput"
+            class="fallback-input"
+            placeholder="यहाँ बोलें या लिखें (जैसे: भिंडी अच्छी थी…)"
+            autocomplete="off"
+          >
+          <button type="submit" class="fallback-submit">Send</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- RIGHT PANE: SON'S FAMILY CARE PULSE POSTCARD -->
+    <section class="stage__family" id="familyPane" aria-label="Akeli Maa Son Dashboard">
+      <div class="son-bezel">
+        <div class="son-screen">
+          <div class="family-postcard">
+
+        <header class="postcard-header">
+          <div class="postcard-header__meta">
+            <p class="postcard-kicker">Akeli Maa</p>
+            <h2 class="postcard-date" id="familyDateTitle">Sunday, 29 Nov</h2>
+            <p class="postcard-sub" id="familySubtitle">Savita Maa · Lucknow</p>
+          </div>
+          <div class="postcard-header__right">
+            <span class="live-sync-pill" id="sseIndicator">Live sync</span>
+            <div class="status-stamp" id="familyStatusStamp" data-status="calm">
+              Spoke this morning · 6 min
+            </div>
+          </div>
+        </header>
+
+        <!-- URGENT CALL BANNER (Hidden unless SOS confirmed) -->
+        <div class="urgent-banner" id="urgentBanner" hidden>
+          <div>
+            <h3 class="urgent-banner__title">Maa asked to speak with you right now</h3>
+            <p class="urgent-banner__body" id="urgentBannerBody">
+              Meera is staying calmly on speaker with her until your call connects.
+            </p>
+          </div>
+          <div class="urgent-banner__actions">
+            <a href="tel:+919876543210" class="family-btn family-btn--urgent">Call Maa Now</a>
+            <button type="button" class="family-btn family-btn--ghost" id="resolveSosBtn">Mark Calm</button>
+          </div>
+        </div>
+
+        <!-- PRIMARY LETTER CARD: TODAY'S NOTE -->
+        <article class="craft-card letter-card" id="todayLetterCard">
+          <div class="letter-card__top">
+            <h3 class="letter-card__heading">Today's Note</h3>
+            <a href="tel:+919876543210" class="family-btn family-btn--indigo">Call Maa (2 min)</a>
+          </div>
+          <p class="letter-weather" id="emotionalWeather"></p>
+          <p class="letter-body" id="todayNote"></p>
+          <blockquote class="letter-quote">
+            <p id="verbatimQuote"></p>
+            <footer id="quoteTranslation"></footer>
+          </blockquote>
+        </article>
+
+        <!-- MINIMAL REAL-TIME CARE TRACKERS (Medicine Weekly · Water Hourly · Food Meal Times) -->
+        <section class="craft-card med-logger-card care-trackers-card" aria-label="Daily care trackers">
+          <div class="med-logger-head">
+            <h3 class="med-logger-title">Daily Care Trackers</h3>
+            <div class="med-legend">
+              <span class="med-legend__item"><span class="med-dot med-dot--taken"></span>Done</span>
+              <span class="med-legend__item"><span class="med-dot med-dot--missed"></span>Missed</span>
+              <span class="med-legend__item"><span class="med-dot med-dot--pending"></span>Due now</span>
+            </div>
+          </div>
+
+          <div class="tracker-block">
+            <div class="tracker-block__label">Medicine · 7-Day Week</div>
+            <div class="med-week-row" id="medicineWeekDots"></div>
+          </div>
+
+          <div class="tracker-block">
+            <div class="tracker-block__label">Water · Hourly Today</div>
+            <div class="med-week-row tracker-water-row" id="waterHourlyDots"></div>
+          </div>
+
+          <div class="tracker-block">
+            <div class="tracker-block__label">Food · Meal Times Today</div>
+            <div class="tracker-food-row" id="foodMealDots"></div>
+          </div>
+        </section>
+
+        <!-- GENTLE CARE NOTES -->
+        <section class="postcard-section" aria-label="Today's gentle care cues">
+          <h3 class="section-heading">Care Notes</h3>
+          <div class="care-notes-list" id="careNotesList"></div>
+        </section>
+
+        <!-- SMALL THINGS & SUGGEST TOMORROW'S TOPIC -->
+        <section class="postcard-section" aria-label="Small things and tomorrow's topic">
+          <h3 class="section-heading">Small Things</h3>
+          <ul class="small-things-list" id="smallThingsList"></ul>
+
+          <form class="topic-form" id="topicForm">
+            <label class="sr-only" for="topicInput">Suggest tomorrow's topic</label>
+            <input
+              type="text"
+              id="topicInput"
+              class="topic-input"
+              placeholder="Suggest tomorrow's topic (e.g., Ask about Diwali sweets)"
+              maxlength="140"
+            >
+            <button type="submit" class="family-btn family-btn--outline">Save Topic</button>
+          </form>
+
+          <div class="topics-preview" id="topicsPreview"></div>
+        </section>
+
+        <!-- 7-DAY RHYTHM STRIP -->
+        <footer class="rhythm-footer" aria-label="Seven day call rhythm">
+          <span class="rhythm-label">7-Day Call Rhythm</span>
+          <div class="rhythm-dots" id="rhythmDots"></div>
+        </footer>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+services:
+  akeli-maa:
+    build: .
+    container_name: akeli-maa
+    ports:
+      - "3000:3000"
+    environment:
+      - HOST=0.0.0.0
+      - PORT=3000
+      - NODE_ENV=production
+      - DATA_DIR=/app/data
+      - OPENAI_API_KEY=${OPENAI_API_KEY:-}
+      - GEMINI_API_KEY=${GEMINI_API_KEY:-}
+      - SARVAM_API_KEY=${SARVAM_API_KEY:-}
+    volumes:
+      - akeli_maa_data:/app/data
+    restart: unless-stopped
+
+volumes:
+  akeli_maa_data:

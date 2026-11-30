@@ -1,0 +1,25 @@
+{
+  "name": "akeli-maa",
+  "version": "2.1.0",
+  "description": "Akeli Maa — A voice-first daily companion for elderly mothers living alone in India, paired with a calm Family Care Pulse.",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "test": "node test/smoke.test.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "msedge-tts": "latest"
+  },
+  "keywords": [
+    "voice-first",
+    "india",
+    "hindi",
+    "eldercare",
+    "wispr-flow",
+    "hackathon"
+  ],
+  "license": "MIT"
+}
